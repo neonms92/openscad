@@ -18,6 +18,7 @@ class NodeVisitor : public BaseVisitor,
                     public Visitor<class CsgOpNode>,
                     public Visitor<class LinearExtrudeNode>,
                     public Visitor<class RotateExtrudeNode>,
+                    public Visitor<class PolarExtrudeNode>,
                     public Visitor<class RoofNode>,
                     public Visitor<class ImportNode>,
                     public Visitor<class TextNode>,
@@ -72,6 +73,10 @@ public:
     return visit(state, (const AbstractPolyNode&)node);
   }
   Response visit(State& state, const RotateExtrudeNode& node) override
+  {
+    return visit(state, (const AbstractPolyNode&)node);
+  }
+  Response visit(State& state, const PolarExtrudeNode& node) override
   {
     return visit(state, (const AbstractPolyNode&)node);
   }

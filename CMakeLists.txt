@@ -1022,6 +1022,7 @@ set(CORE_SOURCES
   src/core/NodeVisitor.cc
   src/core/OffsetNode.cc
   src/core/Parameters.cc
+  src/core/PolarExtrudeNode.cc
   src/core/ProjectionNode.cc
   src/core/RenderNode.cc
   src/core/RenderVariables.cc
@@ -1071,6 +1072,7 @@ set(CORE_SOURCES
   src/geometry/linalg.cc
   src/geometry/linear_extrude.cc
   src/geometry/rotate_extrude.cc
+  src/geometry/polar_extrude.cc
   src/glview/Camera.cc
   src/glview/ColorMap.cc
   src/glview/OffscreenContextFactory.cc

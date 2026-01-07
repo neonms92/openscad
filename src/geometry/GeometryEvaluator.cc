@@ -8,6 +8,7 @@
 #include "geometry/linear_extrude.h"
 #include "geometry/Geometry.h"
 #include "geometry/GeometryCache.h"
+#include "geometry/polar_extrude.h"
 #include "geometry/Polygon2d.h"
 #include "geometry/PolySetUtils.h"
 #include "geometry/PolySet.h"
@@ -24,6 +25,7 @@
 #include "core/ModuleInstantiation.h"
 #include "core/LinearExtrudeNode.h"
 #include "core/OffsetNode.h"
+#include "core/PolarExtrudeNode.h"
 #include "core/ProjectionNode.h"
 #include "core/RenderNode.h"
 #include "core/RoofNode.h"
@@ -816,6 +818,32 @@ Response GeometryEvaluator::visit(State& state, const RotateExtrudeNode& node)
     }
     addToParent(state, node, geom);
     node.progress_report();
+  }
+  return Response::ContinueTraversal;
+}
+
+/*!
+   input: List of 2D objects
+   output: 3D PolySet
+   operation:
+    o Union all children
+    o Perform extrude
+ */
+Response GeometryEvaluator::visit(State& state, const PolarExtrudeNode& node)
+{
+  if (state.isPrefix() && isSmartCached(node)) return Response::PruneTraversal;
+  if (state.isPostfix()) {
+    std::shared_ptr<const Geometry> geom;
+    if (!isSmartCached(node)) {
+      const std::shared_ptr<const Polygon2d> geometry = applyToChildren2D(node, OpenSCADOperator::UNION);
+      if (geometry) {
+        geom = polarPolygon(node, *geometry);
+      }
+    } else {
+      geom = smartCacheGet(node, false);
+    }
+    node.progress_report();
+    addToParent(state, node, geom);
   }
   return Response::ContinueTraversal;
 }
